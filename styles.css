@@ -136,7 +136,7 @@ main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
 
 /* The game: one band per part, alternating light and dark from the very first one, so the
    paper sheet of the facts strip already stands apart from the dark hero above it:
-   facts (paper), about + components (coffee), trailer (paper), paths (ink), cards (paper), Gamefound (ink) */
+   facts (paper), about + components (coffee), trailer clip (its own band), paths (ink), cards (paper), characters (its own band), Gamefound (ink) */
 .game{--pad:clamp(48px,6.5vw,84px)}
 .game > .wrap > :first-child{margin-top:0}
 .game.specs-band{--pad:clamp(20px,3vw,30px)}   /* the facts strip: a slim band of its own under the hero */
@@ -173,18 +173,8 @@ main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
 .boxshot img{position:relative;margin-inline:auto;width:auto;max-height:480px;filter:drop-shadow(0 30px 36px rgba(0,0,0,.65))}
 
 /* Trailer (always light ink over the film still) */
-.trailer{margin:clamp(48px,7vw,84px) 0 0;scroll-margin-top:90px}
-.trailer-link{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-lg);color:#f4ecdd;text-decoration:none}
-.trailer-link img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.trailer-link::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,12,.1),rgba(18,14,12,.2) 55%,rgba(18,14,12,.86))}
-.trailer-link:hover img{transform:scale(1.03)}
-.play{position:absolute;z-index:1;left:50%;top:50%;width:clamp(64px,9vw,96px);aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:var(--coral);box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .2s}
+.play{position:relative;display:block;width:clamp(72px,8vw,104px);aspect-ratio:1/1;border-radius:50%;background:var(--coral);box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .2s}
 .play::before{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:.8em 0 .8em 1.3em;border-color:transparent transparent transparent #120e0c;font-size:clamp(14px,2vw,20px)}
-.trailer-link:hover .play{transform:translate(-50%,-50%) scale(1.08)}
-.trailer-label{position:absolute;z-index:1;left:clamp(18px,3vw,36px);bottom:clamp(16px,3vw,30px);display:flex;flex-direction:column;gap:6px}
-.trailer-label .eyebrow{color:#e9c476}
-.trailer-label strong{font:400 clamp(1.4rem,3vw,2.2rem)/1 var(--display);letter-spacing:0}
-.trailer iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r-lg)}
 
 /* Paths to power: three tiles */
 .paths-head,.kingdoms-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 48px;margin-top:clamp(56px,8vw,100px)}
@@ -352,8 +342,7 @@ main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
     .post:not(.empty).is-focus,.paths li.is-focus,.part .shot.is-focus,.kingdom.is-focus{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 46px rgba(0,0,0,.4)}
     .kingdom.is-focus img{transform:rotate(0) translateY(-6px) scale(1.02)}
     .boxshot img.is-focus{transform:translateY(-8px) scale(1.05);filter:drop-shadow(0 42px 46px rgba(0,0,0,.72))}
-    .trailer-link.is-focus img{transform:scale(1.03)}
-    .trailer-link.is-focus .play{transform:translate(-50%,-50%) scale(1.08)}
+    .cine-link.is-focus .play{transform:scale(1.1)}
 
     .btn.is-pop{animation:tap-btn .42s cubic-bezier(.3,1.4,.5,1)}
     .follow a.is-pop img,.site-footer li a.with-ico.is-pop img{animation:tap-ico .46s cubic-bezier(.3,1.4,.5,1)}
@@ -368,6 +357,125 @@ main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
 @keyframes tap-nav{45%{transform:translateY(-3px)}}
 @keyframes tap-card{45%{transform:translateY(-12px) scale(1.02);box-shadow:0 26px 48px rgba(0,0,0,.42)}}
 @keyframes tap-box{45%{transform:translateY(-12px) scale(1.07)}}
+/* ---------- The living page ----------
+   Three things move on the pages that show the game:
+   .cine   the trailer band: a silent clip of the map plays behind the button while the band is on screen
+   .cast   the characters walk in over a painting that stays put while the page scrolls
+   .promo  a Gamefound bar pinned to the foot of the screen, with characters standing out of it
+   site.js starts and stops the clip, lets the characters in once and raises or lowers the bar. */
+html.has-promo .announce{display:none}      /* the bar at the foot of the screen says the same thing */
+html:not(.has-promo) .promo{display:none}   /* pages without the game keep the strip at the top instead */
+
+/* the trailer band */
+main > .cine{padding:0;overflow:hidden;isolation:isolate;background:#120e0b;color:#f6efe0;scroll-margin-top:72px}
+.cine video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.cine::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 50% 50%,rgba(14,10,8,.42),rgba(14,10,8,.8));transition:background-color .3s}
+.cine .wrap{display:grid;place-items:center;min-height:clamp(360px,42vw,580px);padding-block:56px calc(56px + var(--r-sheet))}
+.cine-link{display:flex;flex-direction:column;align-items:center;gap:20px;color:inherit;text-decoration:none;text-align:center}
+.cine-link:hover .play,.cine-link:focus-visible .play{transform:scale(1.1)}
+.cine-label{display:flex;flex-direction:column;gap:8px}
+.cine-label .eyebrow{color:#e9c476}
+.cine-label strong{font:400 clamp(1.9rem,3.6vw,3rem)/1 var(--display);letter-spacing:0;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+/* on the live site a click plays the trailer here, over the stilled clip */
+.cine.is-playing::before{background-color:rgba(14,10,8,.78)}
+.cine iframe{display:block;width:min(100%,1040px);aspect-ratio:16/9;border:0;border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+
+/* the characters */
+main > .cast{padding:0;overflow-x:clip;background:var(--ink);color:#f6efe0;--S:clamp(340px,34vw,500px)}
+main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* room for the heads that rise above the band */
+.cast-stage{position:relative;height:var(--S);border-radius:var(--r-sheet) var(--r-sheet) 0 0;background-color:#17130f;background-image:linear-gradient(180deg,rgba(16,12,9,.3),rgba(16,12,9,.84)),url(images/stage-lubu.jpg);background-position:0 0,50% 16%;background-size:auto,cover;background-repeat:no-repeat;background-attachment:scroll,fixed}
+.cast-line{position:absolute;inset:0;max-width:1500px;margin:0 auto;padding:0;list-style:none;clip-path:inset(-60vh -100vw 0 -100vw)}
+.cast-line li{position:absolute;left:calc(var(--x) * 1% + var(--dx,0) * var(--S));bottom:calc(var(--b) * var(--S));height:calc(var(--h) * var(--S));aspect-ratio:var(--ar);z-index:var(--z);transform:translateX(-50%)}
+.cast-line img{display:block;width:100%;height:100%;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55)) brightness(var(--lum,1));transition:transform .32s cubic-bezier(.3,1.4,.5,1),filter .3s}
+.cast-line .back{--lum:.78}
+/* a shadow along the foot of the stage sets the figures down */
+.cast-stage::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,rgba(14,11,8,0),rgba(14,11,8,.9));pointer-events:none}
+.cast-line .hit{position:absolute;left:27%;right:27%;top:5%;bottom:0;padding:0;border:0;background:none;border-radius:45% 45% 0 0;cursor:pointer}
+.cast-line .hit:focus-visible{outline:2px solid var(--brass);outline-offset:-6px}
+.cast-line .cap{display:none}
+.cast-line li.is-on{z-index:9}
+.cast-line li.is-on img{transform:translateY(-12px) scale(1.04);--lum:1.1}
+.cast-line.has-on li:not(.is-on) img{--lum:.46}
+.cast-ledge{position:relative;z-index:10;padding:20px 0 calc(40px + var(--r-sheet));background:var(--ink);border-top:2px solid rgba(230,184,92,.6);text-align:center}
+.cast-ledge .wrap{max-width:1360px}
+.cast-names{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 2px;margin:0;padding:0;list-style:none}
+.cast-names button{padding:9px 11px;border:0;border-radius:999px;background:none;color:#b5ab98;font:400 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .2s,background-color .2s}
+.cast-names button:hover,.cast-names button.is-on{background:var(--brass);color:#17130f}
+.cast-names button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.cast-ledge h3{margin-top:22px;font-size:clamp(1.95rem,3.5vw,2.95rem)}
+@media (prefers-reduced-motion:no-preference){
+  .cast-line li{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s;transition-delay:calc(var(--i) * 70ms)}
+  .cast.cast-pre .cast-line li{opacity:0;transform:translate(calc(-50% + var(--fx,0px)),var(--fy,0px))}
+  .cast.cast-pre.is-in .cast-line li{opacity:1;transform:translateX(-50%)}
+}
+@media (hover:none),(pointer:coarse){ .cast-stage{background-attachment:scroll,scroll} }
+@media (max-width:899px){
+  /* small screens: the characters become a row to swipe through, each with its name */
+  .cast-stage{height:auto;padding:28px 0 0;background-attachment:scroll,scroll;background-position:0 0,50% 0}
+  .cast-line{position:static;display:flex;align-items:flex-end;gap:4px;max-width:none;padding:0 var(--gutter);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;clip-path:none}
+  .cast-line::-webkit-scrollbar{display:none}
+  .cast-line li,.cast.cast-pre .cast-line li,.cast.cast-pre.is-in .cast-line li{position:relative;left:auto;bottom:auto;flex:0 0 auto;height:auto;aspect-ratio:auto;opacity:1;transform:none;transition:none;scroll-snap-align:center;text-align:center}
+  .cast-line img{width:auto;height:calc(min(70vw,330px) * var(--k,1));margin-inline:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent 97%);mask-image:linear-gradient(#000 80%,transparent 97%)}
+  .cast-line .back{--lum:1}
+  .cast-line .hit{display:none}
+  .cast-stage::after{display:none}
+  .cast-line .cap{display:block;margin-top:-10px;padding:0 0 14px;font:400 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#e6b85c}
+  .cast-names{display:none}
+  .cast-ledge{padding-top:6px;border-top-color:rgba(230,184,92,.35)}
+  .cast-ledge h3{margin-top:18px}
+  main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet))}
+}
+
+/* the Gamefound bar */
+.promo{position:fixed;left:0;right:0;bottom:0;z-index:55;color:#f6efe0;transform:translateY(calc(100% + 240px));clip-path:inset(-260px 0 0 0)}
+.promo.is-up{transform:none}
+.promo-bar{position:relative;display:flex;align-items:center;justify-content:center;gap:10px 28px;min-height:76px;padding:12px 60px calc(12px + env(safe-area-inset-bottom,0px)) 0;background:linear-gradient(90deg,#0c2f26,#1a5a4b 50%,#0c2f26);border-top:2px solid var(--brass);box-shadow:0 -10px 30px rgba(0,0,0,.26)}
+.promo-copy{display:flex;flex-direction:column;gap:3px;min-width:0;margin:0}
+.promo-copy strong{font:400 1.36rem/1.1 var(--display)}
+.promo-copy span{color:#cfe3da;font-size:1rem;line-height:1.25}
+.promo .btn{flex:none}
+.promo-cast{position:absolute;bottom:-6px;left:max(4px,calc(50% - 690px));display:flex;align-items:flex-end;pointer-events:none}
+.promo-cast.r{left:auto;right:max(56px,calc(50% - 690px))}
+.promo-cast img{--ph:172px;width:auto;height:calc(var(--ph) * var(--k,1));margin-right:-38px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+.promo-cast.r img{margin-right:0;margin-left:-38px}
+.promo-close{position:absolute;right:12px;top:50%;width:36px;height:36px;margin-top:-18px;padding:0;border:1px solid rgba(246,239,224,.4);border-radius:50%;background:rgba(0,0,0,.28);color:inherit;font:400 20px/1 system-ui,sans-serif;cursor:pointer}
+.promo-close:hover{background:rgba(0,0,0,.5)}
+.promo-close:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  .promo{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+  .promo-cast img{transform:translateY(108%);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+  .promo.is-up .promo-cast img{transform:none;transition-delay:calc(.3s + var(--i) * .09s)}
+}
+@media (min-width:1440px){ .promo-bar{padding-inline:400px 300px} }
+@media (max-width:1439px){
+  .promo-cast.r{display:none}
+  .promo-bar{justify-content:flex-start;padding-left:410px}
+}
+@media (max-width:1099px){
+  .promo-cast img:nth-child(n+3){display:none}
+  .promo-bar{padding-left:270px}
+}
+@media (max-width:900px){ .promo-copy span{display:none} }
+@media (max-width:760px){
+  .promo-bar{min-height:64px;gap:8px 12px;padding:10px 50px calc(10px + env(safe-area-inset-bottom,0px)) 168px}
+  .promo-cast{left:0;bottom:-8px}
+  .promo-cast img{--ph:118px;margin-right:-30px}
+  .promo-cast img:nth-child(n+3){display:none}
+  .promo-copy span{display:none}
+  .promo-copy strong{font-size:1.02rem}
+  .promo .btn{padding:.75em 1em;font-size:.95rem}
+  .promo-close{right:8px;width:32px;height:32px;margin-top:-16px}
+}
+@media (max-width:600px){ .promo-copy{display:none} }
+@media (max-width:420px){
+  .promo-bar{padding-left:146px}
+  .promo-cast img{--ph:106px}
+}
+@media (max-width:360px){
+  .promo-cast img:nth-child(n+2){display:none}
+  .promo-bar{padding-left:92px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}

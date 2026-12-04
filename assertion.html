@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="has-promo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=b1d0df1d3e">
+<link rel="stylesheet" href="styles.css?v=24ec8233b1">
 </head>
 <body>
 
@@ -118,16 +118,15 @@
     </div>
   </section>
 
-  <section class="section game band-light">
+  <section class="cine" id="trailer">
+    <video muted loop playsinline preload="none" poster="images/map-loop-poster.jpg" tabindex="-1" aria-hidden="true">
+      <source src="images/map-loop.mp4" type="video/mp4">
+    </video>
     <div class="wrap">
-      <figure class="trailer" id="trailer">
-        <a class="trailer-link" href="https://www.youtube.com/watch?v=EL9j1pClkqw" rel="noopener" data-video="EL9j1pClkqw">
-          <img src="images/trailer-poster.jpg" width="1280" height="720" loading="lazy" alt="">
-          <span class="play" aria-hidden="true"></span>
-          <span class="trailer-label"><span class="eyebrow">Video</span><strong>Watch the trailer</strong></span>
-        </a>
-      </figure>
-
+      <a class="cine-link" href="https://www.youtube.com/watch?v=EL9j1pClkqw" rel="noopener" data-video="EL9j1pClkqw">
+        <span class="play" aria-hidden="true"></span>
+        <span class="cine-label"><span class="eyebrow">Video</span><strong>Watch the trailer</strong></span>
+      </a>
     </div>
   </section>
 
@@ -146,7 +145,7 @@
     </div>
   </section>
 
-  <section class="section game band-light">
+  <section class="section game band-light cards-sec">
     <div class="wrap">
       <div class="kingdoms-head">
         <h3>Three Kingdoms stake claim. So do you.</h3>
@@ -179,6 +178,86 @@
         </li>
       </ul>
 
+    </div>
+  </section>
+
+  <section class="cast" aria-labelledby="cast-title">
+    <div class="cast-stage">
+      <ul class="cast-line">
+        <li class="front" data-k="lady-sun" style="--x:8;--h:0.999;--b:-0.0949;--z:2;--ar:735/900;--i:0;--fx:-110px;--fy:0px;--k:0.9606;--dx:-0.0017">
+          <img src="images/cast-lady-sun.webp" width="735" height="900" loading="lazy" alt="Lady Sun">
+          <button class="hit" type="button" aria-label="Lady Sun"></button>
+          <span class="cap">Lady Sun</span>
+        </li>
+        <li class="back" data-k="zhang-rang" style="--x:17;--h:0.8207;--b:0.2686;--z:1;--ar:602/900;--i:1;--fx:-110px;--fy:70px;--k:0.977;--dx:0.0">
+          <img src="images/cast-zhang-rang.webp" width="602" height="900" loading="lazy" alt="Zhang Rang">
+          <button class="hit" type="button" aria-label="Zhang Rang"></button>
+          <span class="cap">Zhang Rang</span>
+        </li>
+        <li class="front" data-k="diaochan" style="--x:25.5;--h:1.0014;--b:-0.0814;--z:2;--ar:775/900;--i:2;--fx:-110px;--fy:0px;--k:0.9629;--dx:-0.0004">
+          <img src="images/cast-diaochan.webp" width="775" height="900" loading="lazy" alt="Diaochan">
+          <button class="hit" type="button" aria-label="Diaochan"></button>
+          <span class="cap">Diaochan</span>
+        </li>
+        <li class="back" data-k="jia-xu" style="--x:33.5;--h:0.8057;--b:0.2843;--z:1;--ar:654/900;--i:3;--fx:-110px;--fy:70px;--k:0.9592;--dx:0.003">
+          <img src="images/cast-jia-xu.webp" width="654" height="900" loading="lazy" alt="Jia Xu">
+          <button class="hit" type="button" aria-label="Jia Xu"></button>
+          <span class="cap">Jia Xu</span>
+        </li>
+        <li class="front" data-k="xiahou-dun" style="--x:42.5;--h:0.9891;--b:-0.0705;--z:2;--ar:1013/900;--i:4;--fx:-110px;--fy:0px;--k:0.9511;--dx:-0.0035">
+          <img src="images/cast-xiahou-dun.webp" width="1013" height="900" loading="lazy" alt="Xiahou Dun">
+          <button class="hit" type="button" aria-label="Xiahou Dun"></button>
+          <span class="cap">Xiahou Dun</span>
+        </li>
+        <li class="back" data-k="dong-yun" style="--x:50;--h:0.8121;--b:0.2779;--z:1;--ar:681/900;--i:5;--fx:0px;--fy:70px;--k:0.9668;--dx:-0.0034">
+          <img src="images/cast-dong-yun.webp" width="681" height="900" loading="lazy" alt="Dong Yun">
+          <button class="hit" type="button" aria-label="Dong Yun"></button>
+          <span class="cap">Dong Yun</span>
+        </li>
+        <li class="front" data-k="zhang-liao" style="--x:58.5;--h:0.9226;--b:-0.0219;--z:2;--ar:1069/900;--i:6;--fx:110px;--fy:0px;--k:0.8871;--dx:-0.0003">
+          <img src="images/cast-zhang-liao.webp" width="1069" height="900" loading="lazy" alt="Zhang Liao">
+          <button class="hit" type="button" aria-label="Zhang Liao"></button>
+          <span class="cap">Zhang Liao</span>
+        </li>
+        <li class="back" data-k="liu-ye" style="--x:66.5;--h:0.825;--b:0.265;--z:1;--ar:581/900;--i:7;--fx:110px;--fy:70px;--k:0.9822;--dx:-0.0337">
+          <img src="images/cast-liu-ye.webp" width="581" height="900" loading="lazy" alt="Liu Ye">
+          <button class="hit" type="button" aria-label="Liu Ye"></button>
+          <span class="cap">Liu Ye</span>
+        </li>
+        <li class="front" data-k="empress-fu-shou" style="--x:74.5;--h:1.0193;--b:-0.0993;--z:2;--ar:741/900;--i:8;--fx:110px;--fy:0px;--k:0.9801;--dx:0.0024">
+          <img src="images/cast-empress-fu-shou.webp" width="741" height="900" loading="lazy" alt="Empress Fu Shou">
+          <button class="hit" type="button" aria-label="Empress Fu Shou"></button>
+          <span class="cap">Empress Fu Shou</span>
+        </li>
+        <li class="back" data-k="fei-yi" style="--x:83;--h:0.821;--b:0.269;--z:1;--ar:717/900;--i:9;--fx:110px;--fy:70px;--k:0.9774;--dx:-0.0089">
+          <img src="images/cast-fei-yi.webp" width="717" height="900" loading="lazy" alt="Fei Yi">
+          <button class="hit" type="button" aria-label="Fei Yi"></button>
+          <span class="cap">Fei Yi</span>
+        </li>
+        <li class="front" data-k="han-dang" style="--x:92;--h:1.0035;--b:-0.0835;--z:2;--ar:732/900;--i:10;--fx:110px;--fy:0px;--k:0.9649;--dx:0.007">
+          <img src="images/cast-han-dang.webp" width="732" height="900" loading="lazy" alt="Han Dang">
+          <button class="hit" type="button" aria-label="Han Dang"></button>
+          <span class="cap">Han Dang</span>
+        </li>
+      </ul>
+    </div>
+    <div class="cast-ledge">
+      <div class="wrap">
+        <ul class="cast-names">
+          <li><button type="button" data-k="lady-sun">Lady Sun</button></li>
+          <li><button type="button" data-k="zhang-rang">Zhang Rang</button></li>
+          <li><button type="button" data-k="diaochan">Diaochan</button></li>
+          <li><button type="button" data-k="jia-xu">Jia Xu</button></li>
+          <li><button type="button" data-k="xiahou-dun">Xiahou Dun</button></li>
+          <li><button type="button" data-k="dong-yun">Dong Yun</button></li>
+          <li><button type="button" data-k="zhang-liao">Zhang Liao</button></li>
+          <li><button type="button" data-k="liu-ye">Liu Ye</button></li>
+          <li><button type="button" data-k="empress-fu-shou">Empress Fu Shou</button></li>
+          <li><button type="button" data-k="fei-yi">Fei Yi</button></li>
+          <li><button type="button" data-k="han-dang">Han Dang</button></li>
+        </ul>
+        <h3 id="cast-title">New warlords rise. Loyalties shift.</h3>
+      </div>
     </div>
   </section>
 
@@ -233,7 +312,17 @@
   </div>
 </footer>
 
+<aside class="promo" aria-label="Gamefound campaign">
+  <div class="promo-bar">
+    <div class="promo-cast" aria-hidden="true"><img src="images/cast-lady-sun-s.webp" width="261" height="320" alt="" style="--i:0;--k:0.9606"><img src="images/cast-diaochan-s.webp" width="276" height="320" alt="" style="--i:1;--k:0.9629"><img src="images/cast-xiahou-dun-s.webp" width="360" height="320" alt="" style="--i:2;--k:0.9511"></div>
+    <p class="promo-copy"><strong>Coming to Gamefound</strong><span>Follow now and receive a free gift when you pledge.</span></p>
+    <a class="btn btn-gamefound" href="https://gamefound.com/en/projects/ithaca-board-games/assertion-the-three-kingdoms" rel="noopener">Follow on Gamefound</a>
+    <div class="promo-cast r" aria-hidden="true"><img src="images/cast-empress-fu-shou-s.webp" width="263" height="320" alt="" style="--i:3;--k:0.9801"><img src="images/cast-zhang-liao-s.webp" width="380" height="320" alt="" style="--i:4;--k:0.8871"></div>
+    <button class="promo-close" type="button" aria-label="Close">&times;</button>
+  </div>
+</aside>
+
 <script src="news.js?v=b6e45e14a9"></script>
-<script src="site.js?v=3748a14f91"></script>
+<script src="site.js?v=f4572e692b"></script>
 </body>
 </html>
