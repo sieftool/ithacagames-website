@@ -73,20 +73,247 @@
   var framed = true;
   try { framed = window.self !== window.top; } catch (e) {}
 
-  /* Trailer: on the live site the video plays in place; anywhere it cannot, the link opens YouTube. */
+  /* Trailer: on the live site the video plays in place, over the stilled clip; anywhere it cannot,
+     the link opens YouTube. */
   function setUpTrailer() {
-    var trailer = document.querySelector('.trailer-link');
-    if (!trailer || framed || !/^https?:$/.test(location.protocol)) return;
-    trailer.addEventListener('click', function (ev) {
+    var link = document.querySelector('.cine-link');
+    if (!link || framed || !/^https?:$/.test(location.protocol)) return;
+    link.addEventListener('click', function (ev) {
       ev.preventDefault();
       var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + trailer.getAttribute('data-video') + '?autoplay=1&rel=0';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + link.getAttribute('data-video') + '?autoplay=1&rel=0';
       frame.title = 'Assertion: The Three Kingdoms trailer';
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
-      trailer.parentNode.replaceChild(frame, trailer);
+      var band = link.closest ? link.closest('.cine') : null;
+      if (band) {
+        band.classList.add('is-playing');
+        var clip = band.querySelector('video');
+        if (clip) clip.pause();
+      }
+      link.parentNode.replaceChild(frame, link);
+      refreshLiving.again();
     });
   }
+
+  /* The living page: the clip behind the trailer button, the characters' band and the Gamefound bar.
+     The looks are in styles.css. This plays the clip only while its band is on screen, lets the characters
+     walk in the first time their band is reached, answers a pointer or a tap on a character, and raises
+     the bar once the hero has gone by (it stays up from there to the foot of the page). */
+  var refreshLiving = (function () {
+    var root = document.documentElement;
+    var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+    var calm = mq('(prefers-reduced-motion:reduce)');
+    var raf = window.requestAnimationFrame;
+    var promo = document.querySelector('.promo');
+    var cine, video, cast, hero;
+    var closed = false, waiting = false;
+    try { closed = window.sessionStorage.getItem('ithaca-bar-closed') === '1'; } catch (e) {}
+
+    function videoTick() {
+      if (!video) return;
+      var r = cine.getBoundingClientRect();
+      var seen = !calm && !cine.classList.contains('is-playing') && r.height > 0 && r.bottom > 80 && r.top < window.innerHeight - 80;
+      if (seen && video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+      if (!seen && !video.paused) video.pause();
+    }
+    function castTick() {
+      if (!cast || cast.classList.contains('is-in')) return;
+      var r = cast.getBoundingClientRect();
+      if (r.height > 0 && r.top < window.innerHeight * 0.72 && r.bottom > 0) cast.classList.add('is-in');
+    }
+    function promoTick() {
+      if (!promo) return;
+      var past = !!hero && hero.getBoundingClientRect().bottom < 120;
+      /* once up it stays up to the foot of the page; it only keeps out of the way of the trailer while that is playing */
+      var cr = cine && cine.classList.contains('is-playing') ? cine.getBoundingClientRect() : null;
+      var watching = !!cr && cr.top < window.innerHeight - 60 && cr.bottom > 60;
+      var up = !closed && past && !watching;
+      promo.classList.toggle('is-up', up);
+      /* room under the footer, so the bar never covers its last lines */
+      document.body.style.paddingBottom = up ? promo.querySelector('.promo-bar').offsetHeight + 'px' : '';
+    }
+    function tick() { waiting = false; videoTick(); castTick(); promoTick(); }
+    function request() { if (raf && !waiting) { waiting = true; raf(tick); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    window.addEventListener('load', request);
+    if (promo) promo.querySelector('.promo-close').addEventListener('click', function () {
+      closed = true;
+      try { window.sessionStorage.setItem('ithaca-bar-closed', '1'); } catch (e) {}
+      request();
+    });
+
+    function setUpCast() {
+      if (!cast || !root.closest) return;
+      if (!calm && raf) cast.classList.add('cast-pre');
+      var line = cast.querySelector('.cast-line');
+      var pick = function (k) {
+        Array.prototype.forEach.call(cast.querySelectorAll('[data-k]'), function (n) {
+          n.classList.toggle('is-on', !!k && n.getAttribute('data-k') === k);
+        });
+        line.classList.toggle('has-on', !!k);
+      };
+      var keyOf = function (t) { var n = t && t.closest ? t.closest('[data-k]') : null; return n ? n.getAttribute('data-k') : ''; };
+      var onOne = function (e) { return !!(e.target.closest && e.target.closest('.hit,.cast-names button')); };
+      cast.addEventListener('mouseover', function (e) { if (onOne(e)) pick(keyOf(e.target)); });
+      cast.addEventListener('mouseout', function (e) { if (onOne(e)) pick(''); });
+      cast.addEventListener('focusin', function (e) { if (onOne(e)) pick(keyOf(e.target)); });
+      cast.addEventListener('focusout', function () { pick(''); });
+      cast.addEventListener('click', function (e) {
+        if (!onOne(e)) return;
+        var k = keyOf(e.target), cur = cast.querySelector('li.is-on');
+        var same = cur && cur.getAttribute('data-k') === k;
+        /* with a mouse the pointer is already resting on it; on a touch screen a second tap lets it go */
+        pick(same && !mq('(hover:hover)') ? '' : k);
+      });
+    }
+
+    /* called at start-up and again whenever the preview swaps another page in */
+    var refresh = function () {
+      cine = document.querySelector('.cine');
+      video = cine ? cine.querySelector('video') : null;
+      cast = document.querySelector('.cast');
+      hero = document.querySelector('main .hero');
+      root.classList.toggle('has-promo', !!hero);
+      setUpCast();
+      if (raf) request(); else if (promo) promoTick();
+    };
+    refresh.again = request;
+    return refresh;
+  })();
+
+  /* The first screen and the About band. The looks are in styles.css. This scatters the sparks over the hero
+     painting, moves its two layers a little with the pointer and the scroll, lets the box land when it comes
+     on screen and the components fly out of it once the table does, and lights a component and its note
+     together from either one. */
+  var refreshFirst = (function () {
+    var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+    var calm = mq('(prefers-reduced-motion:reduce)');
+    var fine = mq('(hover:hover) and (pointer:fine)');
+    var raf = window.requestAnimationFrame;
+    var hero, art, band, table, doneTimer = 0, going = false, boxAt = 0;
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false, t0 = 0, waiting = false;
+    var clamp = function (v) { return v < -1 ? -1 : v > 1 ? 1 : v; };
+
+    /* each spark gets its own start, drift, size, pace and place in its cycle */
+    function sparks() {
+      var box = document.querySelector('.embers');
+      if (!box || box.firstChild || calm) return;
+      var n = window.innerWidth < 700 ? 16 : 30, r = Math.random, i, e, d;
+      for (i = 0; i < n; i++) {
+        e = document.createElement('i');
+        d = 5 + r() * 6;
+        e.style.cssText = '--x:' + (30 + r() * 40).toFixed(1) + '%;--y:' + (14 + r() * 40).toFixed(1) + '%;--s:' + (3.5 + r() * 5).toFixed(1) +
+          'px;--dx:' + ((r() - 0.5) * 130).toFixed(0) + 'px;--dy:' + (-(110 + r() * 170)).toFixed(0) + 'px;--d:' + d.toFixed(2) +
+          's;--w:' + (-r() * d).toFixed(2) + 's;--o:' + (0.62 + r() * 0.38).toFixed(2);
+        box.appendChild(e);
+      }
+    }
+
+    /* the two layers follow the pointer a little, in opposite directions, and sway slowly on their own */
+    function frame(now) {
+      running = false;
+      if (!art || calm || document.hidden) return;
+      var r = hero.getBoundingClientRect();
+      var seen = r.bottom > 0 && r.top < window.innerHeight;
+      hero.classList.toggle('is-away', !seen);
+      if (!seen) return;
+      if (!t0) t0 = now;
+      var t = now - t0;
+      cx += (clamp(tx + Math.sin(t / 2600) * 0.34) - cx) * 0.06;
+      cy += (clamp(ty + Math.cos(t / 3300) * 0.26) - cy) * 0.06;
+      art.style.setProperty('--px', cx.toFixed(3));
+      art.style.setProperty('--py', cy.toFixed(3));
+      art.style.setProperty('--sy', Math.max(0, Math.min(1, -r.top / Math.max(1, r.height))).toFixed(3));
+      kick();
+    }
+    function kick() { if (raf && !running) { running = true; raf(frame); } }
+    window.addEventListener('pointermove', function (e) {
+      if (!fine || !hero || e.pointerType === 'touch') return;
+      var r = hero.getBoundingClientRect();
+      if (r.bottom < 0) return;
+      tx = clamp((e.clientX - (r.left + r.width * 0.6)) / (r.width * 0.5));
+      ty = clamp((e.clientY - (r.top + r.height * 0.5)) / (r.height * 0.6));
+    }, { passive: true });
+    document.addEventListener('visibilitychange', kick);
+
+    function arm() {
+      if (!band) return;
+      window.clearTimeout(doneTimer); going = false;
+      band.classList.remove('unbox-pre', 'box-go', 'unbox-go');
+      if (calm || !raf) return;
+      band.classList.add('unbox-pre');
+    }
+    /* on screen whole (or mostly, on a short screen), or already scrolled past: a visitor who jumps down the page
+       must never be left with the box and the components still waiting to appear */
+    function inView(r) { return r.bottom < window.innerHeight - 70 || r.top < window.innerHeight * 0.22; }
+    function unboxTick() {
+      if (!band || !band.classList.contains('unbox-pre') || going) return;
+      var boxEl = band.querySelector('.boxshot'), show = band.querySelector('.showcase');
+      /* the box picture loads only when it is near: until it has, there is nothing to land, so look again when it arrives */
+      var pic = boxEl ? boxEl.querySelector('img') : null;
+      if (pic && !pic.complete) {
+        if (!pic.getAttribute('data-waited')) { pic.setAttribute('data-waited', '1'); pic.addEventListener('load', onScroll); pic.addEventListener('error', onScroll); }
+        var pr = pic.getBoundingClientRect();
+        if (pr.bottom >= 0 && pr.top < window.innerHeight) return;   /* it is on screen: wait for it; above the screen: carry on */
+      }
+      if (boxEl && !band.classList.contains('box-go') && inView(boxEl.getBoundingClientRect())) { band.classList.add('box-go'); boxAt = Date.now(); }
+      if (boxEl && !band.classList.contains('box-go')) return;
+      if (!inView(show.getBoundingClientRect())) return;
+      var from = (boxEl || show).getBoundingClientRect();
+      var fx = from.left + from.width / 2, fy = from.top + from.height * 0.55;
+      Array.prototype.forEach.call(show.querySelectorAll('.shot'), function (p, i) {
+        var sr = p.getBoundingClientRect();
+        p.style.setProperty('--tx', Math.round(fx - (sr.left + sr.width / 2)) + 'px');
+        p.style.setProperty('--ty', Math.round(fy - (sr.top + sr.height / 2)) + 'px');
+        p.style.setProperty('--rot', (i % 2 ? -14 : 12) + 'deg');
+        p.style.setProperty('--n', i);
+      });
+      Array.prototype.forEach.call(band.querySelectorAll('.notes li'), function (p, i) { p.style.setProperty('--n', i); });
+      /* if the box has only just landed, the components wait for it */
+      band.style.setProperty('--d0', boxEl && Date.now() - boxAt < 500 ? '.62s' : '.08s');
+      going = true;
+      /* let the start position take hold for one frame before the flight begins */
+      raf(function () { raf(function () {
+        band.classList.add('unbox-go');
+        doneTimer = window.setTimeout(function () { band.classList.remove('unbox-pre', 'box-go', 'unbox-go'); going = false; }, 2900);
+      }); });
+    }
+
+    /* a component and its note light up together, from either one; on a touch screen a tap does it */
+    function link() {
+      if (!table || table.getAttribute('data-linked') || !document.documentElement.closest) return;
+      table.setAttribute('data-linked', '1');
+      var pick = function (k) {
+        Array.prototype.forEach.call(table.querySelectorAll('[data-k]'), function (n) { n.classList.toggle('is-on', !!k && n.getAttribute('data-k') === k); });
+      };
+      var keyOf = function (e) { var n = e.target.closest('[data-k]'); return n ? n.getAttribute('data-k') : ''; };
+      table.addEventListener('mouseover', function (e) { var k = keyOf(e); if (k) pick(k); });
+      table.addEventListener('mouseout', function (e) { if (keyOf(e)) pick(''); });
+      table.addEventListener('click', function (e) {
+        var k = keyOf(e); if (!k || fine) return;
+        var cur = table.querySelector('.is-on');
+        pick(cur && cur.getAttribute('data-k') === k ? '' : k);
+      });
+    }
+
+    function tick() { waiting = false; unboxTick(); kick(); }
+    function onScroll() { if (raf && !waiting) { waiting = true; raf(tick); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
+
+    /* called at start-up and again whenever the preview swaps another page in */
+    return function () {
+      hero = document.querySelector('main .hero');
+      art = hero ? hero.querySelector('.hero-art') : null;
+      band = document.querySelector('main > .band-coffee');
+      table = band ? band.querySelector('.table') : null;
+      if (!table) band = null;
+      link(); sparks(); arm(); kick(); onScroll();
+    };
+  })();
 
   /* Touch screens have no hover. There, whatever sits on the middle of the screen is lifted the way a
      pointer would lift it, and a finished tap pops the button, icon, link or card that was tapped.
@@ -96,8 +323,8 @@
     if (!mq('(hover:none),(pointer:coarse)') || mq('(prefers-reduced-motion:reduce)')) return null;
     if (!window.requestAnimationFrame || !document.documentElement.closest) return null;
 
-    var CARDS = '.post:not(.empty),.paths li,.part .shot,.kingdom,.boxshot img';
-    var FOCUS = CARDS + ',.trailer-link';
+    var CARDS = '.post:not(.empty),.paths li,.kingdom,.boxshot img';
+    var FOCUS = CARDS + ',.cine-link';
     var TAP = '.btn,.follow a,.site-footer li a.with-ico,.site-nav a:not(.btn),' + CARDS;
 
     var waiting = false;
@@ -155,6 +382,8 @@
   function init() {
     renderNews();
     setUpTrailer();
+    refreshLiving();
+    refreshFirst();
     if (refreshMotion) refreshMotion();
     var year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
