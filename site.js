@@ -379,11 +379,52 @@
     return request;
   })();
 
+  /* The Studio sheet. The looks are in styles.css. This scatters the sparks that rise from the foot of the
+     sheet, and stops them, the glow and the mist while the sheet is off screen. */
+  var refreshStudio = (function () {
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);
+    var raf = window.requestAnimationFrame;
+    var sec = null, waiting = false;
+
+    /* each spark gets its own start, drift, size, pace and place in its cycle */
+    function sparks() {
+      var box = sec.querySelector('.st-embers');
+      if (!box || box.firstChild || calm) return;
+      var n = window.innerWidth < 700 ? 14 : 26, r = Math.random, i, e, d;
+      for (i = 0; i < n; i++) {
+        e = document.createElement('i');
+        d = 6 + r() * 7;
+        e.style.cssText = '--x:' + (r() * 100).toFixed(1) + '%;--b:' + (10 + r() * 90).toFixed(0) + 'px;--s:' + (3.2 + r() * 3.8).toFixed(1) +
+          'px;--dx:' + ((r() - 0.38) * 190).toFixed(0) + 'px;--dy:' + (-(240 + r() * 420)).toFixed(0) + 'px;--d:' + d.toFixed(2) +
+          's;--w:' + (-r() * d).toFixed(2) + 's;--sw:' + (0.9 + r() * 1.6).toFixed(2) + 's;--a:' + (4 + r() * 11).toFixed(1) +
+          'px;--o:' + (0.72 + r() * 0.28).toFixed(2);
+        box.appendChild(e);
+      }
+    }
+    function tick() {
+      waiting = false;
+      if (!sec) return;
+      var r = sec.getBoundingClientRect();
+      sec.classList.toggle('st-away', !(r.bottom > 0 && r.top < window.innerHeight));
+    }
+    function request() { if (raf && !waiting) { waiting = true; raf(tick); } }
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+
+    /* called at start-up and again whenever the preview swaps another page in */
+    return function () {
+      sec = document.querySelector('main .studio');
+      if (!sec) return;
+      sparks(); request();
+    };
+  })();
+
   function init() {
     renderNews();
     setUpTrailer();
     refreshLiving();
     refreshFirst();
+    refreshStudio();
     if (refreshMotion) refreshMotion();
     var year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
