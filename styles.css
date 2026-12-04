@@ -409,7 +409,14 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
 .cast-names button{padding:9px 11px;border:0;border-radius:999px;background:none;color:#b5ab98;font:400 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:color .2s,background-color .2s}
 .cast-names button:hover,.cast-names button.is-on{background:var(--brass);color:#17130f}
 .cast-names button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
-.cast-ledge h3{margin-top:22px;font-size:clamp(1.95rem,3.5vw,2.95rem)}
+/* the heading and every character's own words share one place: the words of whoever is picked take the heading's
+   place, and the place is as tall as the tallest of them, so nothing below it moves */
+.cast-say{display:grid;justify-items:center;align-items:center;margin-top:22px}
+.cast-say > *{grid-area:1/1;margin:0}
+.cast-ledge h3{font-size:clamp(1.95rem,3.5vw,2.95rem);transition:opacity .3s .16s}
+.cast-say.has-on h3{opacity:0;transition:opacity .14s}
+.cast-quote{max-width:36em;font:400 clamp(1.2rem,2.1vw,1.85rem)/1.3 var(--display);letter-spacing:0;color:#f6efe0;opacity:0;visibility:hidden;transition:opacity .14s,visibility 0s .14s}
+.cast-quote.is-on{opacity:1;visibility:visible;transition:opacity .26s .06s}
 @media (prefers-reduced-motion:no-preference){
   .cast-line li{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s;transition-delay:calc(var(--i) * 70ms)}
   .cast.cast-pre .cast-line li{opacity:0;transform:translate(calc(-50% + var(--fx,0px)),var(--fy,0px))}
@@ -424,12 +431,13 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
   .cast-line li,.cast.cast-pre .cast-line li,.cast.cast-pre.is-in .cast-line li{position:relative;left:auto;bottom:auto;flex:0 0 auto;height:auto;aspect-ratio:auto;opacity:1;transform:none;transition:none;scroll-snap-align:center;text-align:center}
   .cast-line img{width:auto;height:calc(min(70vw,330px) * var(--k,1));margin-inline:auto;-webkit-mask-image:linear-gradient(#000 80%,transparent 97%);mask-image:linear-gradient(#000 80%,transparent 97%)}
   .cast-line .back{--lum:1}
-  .cast-line .hit{display:none}
+  /* no pointer to rest on here: a tap on a figure picks it, a second tap lets it go */
+  .cast-line .hit{left:0;width:100%;top:0;border-radius:0}
   .cast-stage::after{display:none}
   .cast-line .cap{display:block;margin-top:-10px;padding:0 0 14px;font:400 .78rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#e6b85c}
   .cast-names{display:none}
   .cast-ledge{padding-top:6px;border-top-color:rgba(230,184,92,.35)}
-  .cast-ledge h3{margin-top:18px}
+  .cast-say{margin-top:18px}
   main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet))}
 }
 

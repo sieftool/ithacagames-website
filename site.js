@@ -147,12 +147,14 @@
     function setUpCast() {
       if (!cast || !root.closest) return;
       if (!calm && raf) cast.classList.add('cast-pre');
-      var line = cast.querySelector('.cast-line');
+      var line = cast.querySelector('.cast-line'), say = cast.querySelector('.cast-say');
+      /* the figure, its name and its own words light up together; the heading steps aside for the words */
       var pick = function (k) {
         Array.prototype.forEach.call(cast.querySelectorAll('[data-k]'), function (n) {
           n.classList.toggle('is-on', !!k && n.getAttribute('data-k') === k);
         });
         line.classList.toggle('has-on', !!k);
+        if (say) say.classList.toggle('has-on', !!k);
       };
       var keyOf = function (t) { var n = t && t.closest ? t.closest('[data-k]') : null; return n ? n.getAttribute('data-k') : ''; };
       var onOne = function (e) { return !!(e.target.closest && e.target.closest('.hit,.cast-names button')); };
@@ -160,12 +162,20 @@
       cast.addEventListener('mouseout', function (e) { if (onOne(e)) pick(''); });
       cast.addEventListener('focusin', function (e) { if (onOne(e)) pick(keyOf(e.target)); });
       cast.addEventListener('focusout', function () { pick(''); });
+      /* with a mouse the pointer is already resting on it, so a click keeps it; on a touch screen a tap picks it and
+         a tap on the one already picked lets it go. Whether it was picked is noted as the finger comes down,
+         before the browser's own pretend mouse-over has had its say. */
+      var down = null;
+      cast.addEventListener('pointerdown', function (e) {
+        var k = onOne(e) && e.pointerType !== 'mouse' ? keyOf(e.target) : '';
+        var cur = k ? cast.querySelector('.cast-line li.is-on') : null;
+        down = k ? { k: k, on: !!cur && cur.getAttribute('data-k') === k } : null;
+      });
       cast.addEventListener('click', function (e) {
         if (!onOne(e)) return;
-        var k = keyOf(e.target), cur = cast.querySelector('li.is-on');
-        var same = cur && cur.getAttribute('data-k') === k;
-        /* with a mouse the pointer is already resting on it; on a touch screen a second tap lets it go */
-        pick(same && !mq('(hover:hover)') ? '' : k);
+        var k = keyOf(e.target);
+        pick(down && down.k === k && down.on ? '' : k);
+        down = null;
       });
     }
 
