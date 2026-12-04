@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=24ec8233b1">
+<link rel="stylesheet" href="styles.css?v=1a5a35aa86">
 </head>
 <body>
 
@@ -53,14 +53,19 @@
 
   <section class="hero" id="assertion">
     <div class="hero-art">
-      <img src="images/game-art-2000.jpg" srcset="images/game-art-1000.jpg 1000w, images/game-art-2000.jpg 2000w" sizes="(max-width:860px) 135vw, 80vw" width="2000" height="1162" fetchpriority="high" alt="An emperor in blue robes writes at his desk while a golden dragon looms behind him.">
+      <div class="layers">
+        <img class="back" src="images/hero-back-2000.jpg" srcset="images/hero-back-1000.jpg 1000w, images/hero-back-2000.jpg 2000w" sizes="(max-width:860px) 135vw, 80vw" width="2000" height="1162" fetchpriority="high" alt="An emperor in blue robes writes at his desk while a golden dragon looms behind him.">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="embers" aria-hidden="true"></div>
+        <img class="fg" src="images/hero-fg-2000.webp" srcset="images/hero-fg-1000.webp 1000w, images/hero-fg-2000.webp 2000w" sizes="(max-width:860px) 135vw, 80vw" width="2000" height="1162" alt="">
+      </div>
     </div>
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow">Our debut game</p>
         <h1 class="lockup">
-          <img class="word" src="images/logo-assertion.webp" width="1400" height="228" alt="Assertion:">
-          <img class="sub" src="images/logo-three-kingdoms.webp" width="900" height="430" alt="The Three Kingdoms">
+          <span class="word-wrap"><img class="word" src="images/logo-assertion.webp" width="1400" height="228" alt="Assertion:"><span class="shine" aria-hidden="true"></span></span>
+          <span class="sub-wrap"><img class="sub" src="images/logo-three-kingdoms.webp" width="900" height="430" alt="The Three Kingdoms"></span>
         </h1>
         <p class="tagline">Reclaim the Land. Reshape the Legend.</p>
         <div class="actions">
@@ -97,23 +102,18 @@
         </figure>
       </div>
 
-      <ul class="parts">
-        <li class="part">
-          <div class="shot"><img src="images/cards-fan.webp" width="1000" height="487" loading="lazy" alt="Three Personnel cards fanned out."></div>
-          <h4>Personnel cards</h4>
-          <p>Generals, Chancellors and Ministers. Each card holds two effects, each unlocked by meeting its requirement.</p>
-        </li>
-        <li class="part">
-          <div class="shot"><img src="images/miniature.webp" width="473" height="900" loading="lazy" alt="Render of a robed miniature holding scrolls."></div>
-          <h4>Miniatures</h4>
-          <p>Sculpted figures for the table. This render shows the Consul.</p>
-        </li>
-        <li class="part">
-          <div class="shot"><img src="images/artbook.webp" width="636" height="900" loading="lazy" alt="The Meet the Legends art book."></div>
-          <h4>Meet the Legends</h4>
-          <p>“Chronicles of a fractured realm.” An art book with prose by George Chrysostomou and art by Joel Chaim Holtzman.</p>
-        </li>
-      </ul>
+      <div class="table">
+        <div class="showcase">
+          <figure class="shot s-cards" data-k="cards"><img src="images/cards-fan.webp" width="1000" height="487" loading="lazy" alt="Three Personnel cards fanned out."></figure>
+          <figure class="shot s-mini" data-k="mini"><img src="images/miniature.webp" width="473" height="900" loading="lazy" alt="Render of a robed miniature holding scrolls."></figure>
+          <figure class="shot s-book" data-k="book"><img src="images/artbook.webp" width="636" height="900" loading="lazy" alt="The Meet the Legends art book."></figure>
+        </div>
+        <ul class="notes">
+          <li data-k="cards"><h4>Personnel cards</h4><p>Generals, Chancellors and Ministers. Each card holds two effects, each unlocked by meeting its requirement.</p></li>
+          <li data-k="mini"><h4>Miniatures</h4><p>Sculpted figures for the table. This render shows the Consul.</p></li>
+          <li data-k="book"><h4>Meet the Legends</h4><p>“Chronicles of a fractured realm.” An art book with prose by George Chrysostomou and art by Joel Chaim Holtzman.</p></li>
+        </ul>
+      </div>
 
     </div>
   </section>
@@ -323,6 +323,6 @@
 </aside>
 
 <script src="news.js?v=b6e45e14a9"></script>
-<script src="site.js?v=f4572e692b"></script>
+<script src="site.js?v=570441081a"></script>
 </body>
 </html>

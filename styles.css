@@ -128,7 +128,9 @@ main > section + section{margin-top:calc(var(--r-sheet) * -1);border-radius:var(
    where the title, the tagline and the two ways to follow it sit. */
 main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
 .hero-art{position:absolute;z-index:-1;top:0;left:68%;height:100%;aspect-ratio:2000/1162;transform:translateX(-50%)}
-.hero-art img{width:100%;height:100%;max-width:none;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 86%,transparent 100%)}
+/* the painting is two pictures laid over each other (the scene, then the emperor at his desk) inside a frame that carries the fade */
+.hero-art .layers{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 32%,#000 86%,transparent 100%)}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .hero .wrap{display:flex;align-items:center;min-height:clamp(460px,43vw,660px);padding-block:48px calc(48px + var(--r-sheet))}
 .hero-copy{width:min(44%,480px)}
 .hero .tagline{white-space:nowrap}
@@ -286,7 +288,8 @@ main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
 @media (max-width:860px){
   /* Hero: the art on top, the title and the buttons centred beneath it */
   .hero-art{position:relative;z-index:0;left:auto;width:100%;height:min(75vw,440px);aspect-ratio:auto;transform:none}
-  .hero-art img{object-position:50% 8%;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 68%,transparent 100%)}
+  .hero-art img{object-position:50% 8%}
+  .hero-art .layers{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 68%,transparent 100%)}
   .hero .wrap{display:block;min-height:0;padding-block:0 calc(38px + var(--r-sheet));text-align:center}
   .hero-copy{position:relative;width:auto;max-width:520px;margin:-26px auto 0}
   .hero .lockup{align-items:center;margin-top:10px}
@@ -325,11 +328,11 @@ main > .hero{padding:0;overflow:hidden;isolation:isolate;--bg:#17130f}
   .boxshot img{transition:transform .34s cubic-bezier(.3,1.5,.5,1),filter .3s}
   .boxshot img:hover{transform:translateY(-8px) scale(1.05);filter:drop-shadow(0 42px 46px rgba(0,0,0,.72))}
 }
-.hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;background:radial-gradient(40% 44% at 50% 20%,rgba(255,200,96,.62),rgba(255,168,58,.2) 46%,transparent 72%);mix-blend-mode:screen;animation:banner-glow 4.2s ease-in-out infinite alternate}
+.hero-art .glow{position:absolute;inset:0;pointer-events:none;opacity:.6;background:radial-gradient(40% 44% at 50% 20%,rgba(255,200,96,.62),rgba(255,168,58,.2) 46%,transparent 72%);mix-blend-mode:screen;animation:banner-glow 4.2s ease-in-out infinite alternate}
 @keyframes banner-glow{from{opacity:.15}to{opacity:1}}
 @media (max-width:860px){
   /* stacked: the picture is cropped at the sides there, so the light is drawn wider to stay on the dragon */
-  .hero-art::after{background:radial-gradient(54% 46% at 50% 21%,rgba(255,200,96,.6),rgba(255,168,58,.2) 46%,transparent 72%)}
+  .hero-art .glow{background:radial-gradient(54% 46% at 50% 21%,rgba(255,200,96,.6),rgba(255,168,58,.2) 46%,transparent 72%)}
 }
 /* Touch screens have no hover, so there the same motion comes from scrolling and tapping. site.js adds the two
    classes: .is-focus on whatever sits on the middle of the screen, .is-pop for a moment on whatever was tapped. */
@@ -476,7 +479,101 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
   .promo-bar{padding-left:92px}
 }
 
+/* ---------- The first screen and the About band ----------
+   The hero painting: its two layers drift a little apart with the pointer and the scroll (site.js sets --px, --py
+   from -1 to 1 and --sy from 0 to 1), the dragon's glow pulses between them and sparks rise in front of it.
+   The title makes an entrance once when the page opens.
+   About: the components stand on a wooden table that runs the width of the band; the box lands beside the text,
+   then the components fly out of it to their places (site.js adds .unbox-pre, .box-go and .unbox-go to the band). */
+.hero-art{--px:0;--py:0;--sy:0}
+.hero-art .back,.hero-art .fg{transform-origin:50% 60%;will-change:transform}
+.hero-art .back{transform:translate3d(calc(var(--px) * -9px),calc(var(--py) * -5px + var(--sy) * 18px),0) scale(1.045)}
+.hero-art .fg{transform:translate3d(calc(var(--px) * 9px),calc(var(--py) * 5px + var(--sy) * -8px),0) scale(1.045)}
+.embers{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;transform:translate3d(calc(var(--px) * 2px),calc(var(--py) * 1px),0)}
+.embers i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6d2 0,#ffc65a 42%,rgba(255,150,40,0) 72%);opacity:0;animation:ember var(--d) linear var(--w) infinite;will-change:transform,opacity}
+@keyframes ember{
+  0%{transform:translate3d(0,0,0) scale(.5);opacity:0}
+  14%{opacity:var(--o)}
+  55%{transform:translate3d(calc(var(--dx) * .75),calc(var(--dy) * .55),0) scale(1)}
+  82%{opacity:calc(var(--o) * .45)}
+  100%{transform:translate3d(var(--dx),var(--dy),0) scale(.35);opacity:0}
+}
+.hero.is-away .embers i{animation-play-state:paused}
+
+/* the title's entrance */
+.lockup .word-wrap{position:relative;display:block;width:min(100%,480px)}
+.lockup .word-wrap .word{display:block;width:100%}
+.lockup .sub-wrap{position:relative;display:block;width:min(62%,250px);align-self:center}
+.lockup .sub-wrap .sub{display:block;width:100%}
+.lockup .shine{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(images/logo-assertion.webp) center/100% 100% no-repeat;mask:url(images/logo-assertion.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 43%,rgba(255,246,220,.95) 50%,transparent 57%) no-repeat;background-size:260% 100%;background-position:100% 0}
+.lockup .sub-wrap::after{content:"";position:absolute;inset:-18% -8%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(255,214,130,.6),rgba(255,180,80,.18) 55%,transparent 72%);mix-blend-mode:screen}
+@media (prefers-reduced-motion:no-preference){
+  .hero .eyebrow{animation:t-fade .5s ease-out backwards}
+  .hero .word{animation:t-wipe .75s cubic-bezier(.2,.7,.2,1) .15s backwards}
+  .hero .shine{animation:t-shine .95s cubic-bezier(.3,.1,.3,1) .55s backwards}
+  .hero .sub{animation:t-stamp .4s cubic-bezier(.6,0,.9,.5) 1s backwards}
+  .hero .sub-wrap::after{animation:t-flash .65s ease-out 1.3s backwards}
+  .hero .tagline{animation:t-rise .55s ease-out 1.5s backwards}
+  :where(.hero .actions) .btn{animation:t-pop .45s cubic-bezier(.3,1.5,.5,1) 1.75s backwards}   /* kept light so a tap can still pop the button */
+  :where(.hero .actions .btn +) .btn{animation-delay:1.88s}
+}
+@keyframes t-fade{from{opacity:0}}
+@keyframes t-wipe{from{clip-path:inset(0 100% 0 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes t-shine{from{background-position:100% 0;opacity:1}to{background-position:0% 0;opacity:1}}
+@keyframes t-stamp{0%{transform:scale(2.2) rotate(-9deg);opacity:0}55%{opacity:1}78%{transform:scale(.93) rotate(0deg)}100%{transform:none;opacity:1}}
+@keyframes t-flash{0%{transform:scale(.55);opacity:0}14%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes t-rise{from{transform:translateY(12px);opacity:0}}
+@keyframes t-pop{from{transform:scale(.84);opacity:0}}
+
+/* About: the table, the components on it and their notes */
+main > .band-coffee{overflow:clip}
+.table{position:relative;margin-top:clamp(30px,4.5vw,56px);--shot:clamp(190px,21vw,270px)}
+/* the table top: from behind the feet of the components down to the foot of the band, edge to edge */
+.table::before{content:"";position:absolute;z-index:0;left:-100vw;right:-100vw;top:calc(var(--shot) * .72);bottom:calc(-1 * (var(--pad) + var(--r-sheet)) - 8px);background:linear-gradient(180deg,rgba(18,10,6,.16),rgba(18,10,6,.62) 40%,rgba(18,10,6,.8)),url(images/wood.jpg) center top/1000px auto;box-shadow:inset 0 2px 0 rgba(255,222,176,.2),0 -24px 36px rgba(0,0,0,.34)}
+.showcase{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,3vw,44px);align-items:end;height:var(--shot)}
+.showcase .shot{position:relative;display:flex;align-items:flex-end;justify-content:center;margin:0;cursor:pointer}
+.showcase .shot::after{content:"";position:absolute;left:8%;right:8%;bottom:-10px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.68),transparent);pointer-events:none}
+.showcase .shot img{position:relative;z-index:1;display:block;width:auto;max-width:100%;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55));transition:transform .3s cubic-bezier(.3,1.4,.5,1),filter .3s}
+.showcase .s-cards img{width:min(100%,400px);height:auto}
+.showcase .s-mini img{height:var(--shot)}
+.showcase .s-book img{height:calc(var(--shot) * .94)}
+.showcase .shot:hover img,.showcase .shot.is-on img{transform:translateY(-10px) scale(1.05);filter:drop-shadow(0 28px 26px rgba(0,0,0,.62))}
+.notes{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin:clamp(26px,3.4vw,40px) 0 0;padding:0;list-style:none}
+.notes li{padding-top:14px;border-top:2px solid rgba(230,184,92,.28);transition:border-color .2s}
+.notes h4{font-size:1.3rem;transition:color .2s}
+.notes p{margin-top:6px;color:#d9ccb8;font-size:1rem}
+.notes li:hover,.notes li.is-on{border-top-color:var(--brass)}
+.notes li:hover h4,.notes li.is-on h4{color:var(--brass)}
+@media (max-width:860px){
+  .table{--shot:150px}
+  .showcase{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:26px;height:auto;justify-items:center}
+  .showcase .s-cards{grid-column:1 / -1}
+  .showcase .s-cards img{width:min(100%,420px)}
+  .showcase .s-mini img{height:210px}
+  .showcase .s-book img{height:196px}
+  .notes{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* before the band is reached: the box is up in the air and the components are still inside it */
+  .unbox-pre:not(.box-go) .boxshot img{opacity:0}
+  .unbox-pre:not(.unbox-go) .shot::after{opacity:0}
+  .unbox-pre:not(.unbox-go) .shot img{opacity:0;transform:translate(var(--tx,0px),var(--ty,0px)) scale(.22) rotate(var(--rot,10deg))}
+  .unbox-pre:not(.unbox-go) .notes li{opacity:0;transform:translateY(12px)}
+  .unbox-pre.box-go .boxshot img{animation:box-land .8s backwards}
+  .unbox-pre.unbox-go .shot img{transition:transform .85s cubic-bezier(.2,.9,.25,1.14),opacity .25s;transition-delay:calc(var(--d0,.62s) + var(--n) * .17s)}
+  .unbox-pre.unbox-go .shot::after{transition:opacity .4s;transition-delay:calc(var(--d0,.62s) + .58s + var(--n) * .17s)}
+  .unbox-pre.unbox-go .notes li{transition:opacity .5s,transform .5s;transition-delay:calc(var(--d0,.62s) + .73s + var(--n) * .15s)}
+}
+@keyframes box-land{
+  0%{opacity:0;transform:translateY(-130px) rotate(-5deg) scale(1.05);animation-timing-function:cubic-bezier(.55,0,.9,.5)}
+  16%{opacity:1}
+  58%{transform:translateY(0) rotate(0deg) scale(1);animation-timing-function:ease-out}
+  74%{transform:translateY(-14px) rotate(.8deg) scale(1)}
+  100%{opacity:1;transform:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .embers{display:none}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
