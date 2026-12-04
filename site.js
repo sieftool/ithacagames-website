@@ -82,14 +82,14 @@
   /* The living page: the clip behind the trailer button, the characters' band and the Gamefound bar.
      The looks are in styles.css. This plays the clip only while its band is on screen, lets the characters
      walk in the first time their band is reached, answers a pointer or a tap on a character, and raises
-     the bar once the hero has gone by (and lowers it while the page's own Gamefound panel is on screen). */
+     the bar once the hero has gone by (it stays up from there to the foot of the page). */
   var refreshLiving = (function () {
     var root = document.documentElement;
     var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
     var calm = mq('(prefers-reduced-motion:reduce)');
     var raf = window.requestAnimationFrame;
     var promo = document.querySelector('.promo');
-    var cine, video, cast, hero, plaque;
+    var cine, video, cast, hero;
     var closed = false, waiting = false;
     try { closed = window.sessionStorage.getItem('ithaca-bar-closed') === '1'; } catch (e) {}
 
@@ -108,12 +108,10 @@
     function promoTick() {
       if (!promo) return;
       var past = !!hero && hero.getBoundingClientRect().bottom < 120;
-      var pr = plaque ? plaque.getBoundingClientRect() : null;
-      var same = !!pr && pr.height > 0 && pr.top < window.innerHeight - 60 && pr.bottom > 60;
-      /* and it keeps out of the way of the trailer while that is playing */
+      /* once up it stays up to the foot of the page; it only keeps out of the way of the trailer while that is playing */
       var cr = cine && cine.classList.contains('is-playing') ? cine.getBoundingClientRect() : null;
       var watching = !!cr && cr.top < window.innerHeight - 60 && cr.bottom > 60;
-      var up = !closed && past && !same && !watching;
+      var up = !closed && past && !watching;
       promo.classList.toggle('is-up', up);
       /* room under the footer, so the bar never covers its last lines */
       document.body.style.paddingBottom = up ? promo.querySelector('.promo-bar').offsetHeight + 'px' : '';
@@ -160,7 +158,6 @@
       video = cine ? cine.querySelector('video') : null;
       cast = document.querySelector('.cast');
       hero = document.querySelector('main .hero');
-      plaque = document.querySelector('.plaque');
       root.classList.toggle('has-promo', !!hero);
       setUpCast();
       if (raf) request(); else if (promo) promoTick();
