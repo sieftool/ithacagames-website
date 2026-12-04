@@ -393,7 +393,11 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
 .cast-line .back{--lum:.78}
 /* a shadow along the foot of the stage sets the figures down */
 .cast-stage::after{content:"";position:absolute;z-index:8;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,rgba(14,11,8,0),rgba(14,11,8,.9));pointer-events:none}
-.cast-line .hit{position:absolute;left:27%;right:27%;top:5%;bottom:0;padding:0;border:0;background:none;border-radius:45% 45% 0 0;cursor:pointer}
+/* The figures' pictures overlap, and a picture catches the pointer even where it is see-through. So the pictures
+   let the pointer through, and each figure answers it only on a zone over its own head and body (--cx is where
+   its face sits across the picture). */
+.cast-line li{pointer-events:none}
+.cast-line .hit{pointer-events:auto;position:absolute;left:calc(var(--cx,.5) * 100% - 20%);width:40%;top:4%;bottom:0;padding:0;border:0;background:none;border-radius:45% 45% 0 0;cursor:pointer}
 .cast-line .hit:focus-visible{outline:2px solid var(--brass);outline-offset:-6px}
 .cast-line .cap{display:none}
 .cast-line li.is-on{z-index:9}
