@@ -466,17 +466,19 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
   .promo-cast.r{display:none}
   .promo-bar{justify-content:flex-start;padding-left:410px}
 }
+/* The widths below leave the button clear of the close button in a narrowed desktop window too, where the scrollbar
+   takes up to 17px of the width the page is laid out in while these rules still go by the full window. */
 @media (max-width:1099px){
   .promo-cast:not(.r) img:first-child{display:none}   /* room for two: Diaochan and Xiahou Dun */
   .promo-bar{padding-left:304px}                      /* the words start clear of the tassel on his sword */
 }
-@media (max-width:930px){
+@media (max-width:940px){
   .promo-cast img{--ph:152px}                         /* less room: the pair a touch smaller, and the words keep the place they had */
   .promo-bar{padding-left:270px}
 }
 @media (max-width:900px){ .promo-copy span{display:none} }
 @media (max-width:760px){
-  .promo-bar{min-height:64px;gap:8px 12px;padding:10px 50px calc(10px + env(safe-area-inset-bottom,0px)) 196px}
+  .promo-bar{min-height:64px;gap:8px 12px;padding:10px 50px calc(10px + env(safe-area-inset-bottom,0px)) 194px}
   .promo-cast{left:0;bottom:-8px}
   .promo-cast img{--ph:118px;margin-right:-30px}
   .promo-copy span{display:none}
@@ -484,16 +486,16 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
   .promo .btn{padding:.75em 1em;font-size:.95rem}
   .promo-close{right:8px;width:32px;height:32px;margin-top:-16px}
 }
-@media (max-width:600px){ .promo-copy{display:none} }
+@media (max-width:620px){ .promo-copy{display:none} }
 @media (max-width:420px){
-  .promo-bar{padding-left:172px}
-  .promo-cast img{--ph:106px}
+  .promo-bar{padding-left:162px}
+  .promo-cast img{--ph:100px}
 }
 @media (max-width:388px){
   .promo-bar{padding-left:146px}
   .promo-cast img{--ph:92px}                          /* the pair in the room the earlier pair had, so the button still clears the close button */
 }
-@media (max-width:360px){
+@media (max-width:372px){
   .promo-cast:not(.r) img:nth-child(2){display:none}   /* room for one: Xiahou Dun (the owner's pick), his cloak running off the edge of the screen */
   .promo-cast{left:-16px}
   .promo-cast img{--ph:96px}
