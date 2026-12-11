@@ -494,8 +494,9 @@ main > .cards-sec{padding-bottom:calc(var(--pad) + var(--r-sheet) + 56px)}   /* 
   .promo-cast img{--ph:92px}                          /* the pair in the room the earlier pair had, so the button still clears the close button */
 }
 @media (max-width:360px){
-  .promo-cast:not(.r) img:nth-child(n+3){display:none}   /* room for one: Diaochan */
-  .promo-cast img{--ph:106px}
+  .promo-cast:not(.r) img:nth-child(2){display:none}   /* room for one: Xiahou Dun (the owner's pick), his cloak running off the edge of the screen */
+  .promo-cast{left:-16px}
+  .promo-cast img{--ph:96px}
   .promo-bar{padding-left:92px}
 }
 
