@@ -16,6 +16,14 @@
 */
 window.ITHACA_NEWS = [
   {
+    date: "2026-12-14",
+    title: "Gameplay Overview and Lady Sun",
+    text: "In this update, we give a (relatively) short Game overview, and present Lady Sun, one of the Advisors in the game.\n\nLong has it been, since our first project update, and longer yet, since Assertion: The Three Kingdoms was announced back in October Feast.",
+    link: "https://gamefound.com/en/projects/ithaca-board-games/assertion-the-three-kingdoms/updates/2",
+    linkLabel: "Read the update on Gamefound",
+    image: "images/news-update-2.jpg"
+  },
+  {
     date: "2026-11-19",
     title: "Watch the Assertion: The Three Kingdoms trailer",
     text: "The trailer for Assertion: The Three Kingdoms is on YouTube. Watch it and share it with your gaming group.",
